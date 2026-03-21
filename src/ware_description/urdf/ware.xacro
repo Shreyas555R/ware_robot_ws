@@ -1,0 +1,165 @@
+<?xml version="1.0" ?>
+<robot name="ware" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find ware_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find ware_description)/urdf/ware.ros2control" />
+<xacro:include filename="$(find ware_description)/urdf/ware.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.026379703205102856 0.00010486419843741248 0.5649603341929524" rpy="0 0 0"/>
+    <mass value="24952.907719370072"/>
+    <inertia ixx="7791.981502" iyy="15897.025697" izz="21158.193433" ixy="-0.069027" iyz="-0.963569" ixz="-174.713273"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_wheel_link_1">
+  <inertial>
+    <origin xyz="-4.197017952941275e-15 -0.18642649050264193 -0.15000000000003116" rpy="0 0 0"/>
+    <mass value="211.80418132926417"/>
+    <inertia ixx="27.274164" iyy="20.041588" izz="27.274164" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 0.55 -0.6" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/right_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 0.55 -0.6" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/right_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_link_1">
+  <inertial>
+    <origin xyz="-1.8998183754832636e-14 0.22418429003021068 -0.1499999999999999" rpy="0 0 0"/>
+    <mass value="201.47426386553047"/>
+    <inertia ixx="11.88" iyy="19.775855" izz="11.88" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.55 -0.6" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/left_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.55 -0.6" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/left_wheel_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="plate_link_1">
+  <inertial>
+    <origin xyz="-0.2500024875853991 -0.550001243792694 0.0137448115187635" rpy="0 0 0"/>
+    <mass value="631.134112500005"/>
+    <inertia ixx="210.26211" iyy="307.834784" izz="517.538919" ixy="-0.000628" iyz="-0.000129" ixz="-0.000257"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.25 -0.55 -1.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/plate_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.25 -0.55 -1.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/plate_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="cam_link_1">
+  <inertial>
+    <origin xyz="0.0050000000000003375 2.469639076574379e-16 -8.881784197001252e-16" rpy="0 0 0"/>
+    <mass value="0.04712724194242935"/>
+    <inertia ixx="5.4e-05" iyy="4e-06" izz="5.1e-05" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-1.1 -0.0 -1.1324" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/cam_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-1.1 -0.0 -1.1324" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/cam_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_link_1">
+  <inertial>
+    <origin xyz="-0.10000000000000042 1.1968129757345825e-16 -0.11500000000000032" rpy="0 0 0"/>
+    <mass value="2.0738480735391414"/>
+    <inertia ixx="0.00439" iyy="0.00439" izz="0.007086" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-1.1 -0.0 -1.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/lidar_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-1.1 -0.0 -1.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ware_description/meshes/lidar_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 1" type="continuous">
+  <origin xyz="0.0 -0.55 0.6" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_link_1"/>
+  <axis xyz="-0.0 1.0 -0.0"/>
+</joint>
+
+<joint name="Revolute 2" type="continuous">
+  <origin xyz="0.0 0.55 0.6" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_link_1"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+
+<joint name="Rigid 3" type="fixed">
+  <origin xyz="0.25 0.55 1.1" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="plate_link_1"/>
+</joint>
+
+<joint name="Rigid 4" type="fixed">
+  <origin xyz="0.85 -0.55 0.0324" rpy="0 0 0"/>
+  <parent link="plate_link_1"/>
+  <child link="cam_link_1"/>
+</joint>
+
+<joint name="Rigid 5" type="fixed">
+  <origin xyz="1.1 0.0 1.1" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_link_1"/>
+</joint>
+
+</robot>
