@@ -1,10 +1,11 @@
 import os
+import tempfile
 from pathlib import Path
 
 import xacro
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -19,7 +20,11 @@ def generate_launch_description():
     xacro_file = pkg_share / 'urdf' / 'ware.xacro'
 
     robot_description_config = xacro.process_file(str(xacro_file))
-    robot_description = {'robot_description': robot_description_config.toxml()}
+    robot_xml = robot_description_config.toxml()
+    robot_description = {'robot_description': robot_xml}
+
+    temp_urdf = Path(tempfile.gettempdir()) / 'ware_sim_launch_robot.urdf'
+    temp_urdf.write_text(robot_xml)
 
     gazebo_model_root = str(pkg_share.parent)
     existing_model_path = os.environ.get('GAZEBO_MODEL_PATH', '')
@@ -51,23 +56,30 @@ def generate_launch_description():
             output='screen',
             parameters=[robot_description],
         ),
-        Node(
-            package='gazebo_ros',
-            executable='spawn_entity.py',
-            arguments=[
-                '-topic',
-                'robot_description',
-                '-entity',
-                'warehouse_robot',
-                '-x',
-                '0.0',
-                '-y',
-                '0.0',
-                '-z',
-                SPAWN_Z,
-                '-Y',
-                '0.0',
+        TimerAction(
+            period=5.0,
+            actions=[
+                Node(
+                    package='gazebo_ros',
+                    executable='spawn_entity.py',
+                    arguments=[
+                        '-file',
+                        str(temp_urdf),
+                        '-entity',
+                        'warehouse_robot',
+                        '-timeout',
+                        '120',
+                        '-x',
+                        '0.0',
+                        '-y',
+                        '0.0',
+                        '-z',
+                        SPAWN_Z,
+                        '-Y',
+                        '0.0',
+                    ],
+                    output='screen',
+                )
             ],
-            output='screen',
         ),
     ])
